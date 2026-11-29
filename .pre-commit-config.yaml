@@ -27,3 +27,10 @@ repos:
     rev: v8.24.2
     hooks:
       - id: gitleaks
+        stages: [pre-commit]
+      - id: gitleaks
+        alias: gitleaks-history
+        name: Scan Git history for secrets
+        entry: gitleaks git --redact --log-opts=--all
+        stages: [manual]
+        always_run: true
