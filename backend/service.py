@@ -10,7 +10,9 @@ from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend import storage
-from simulator.thermal import ThermalModel
+from simulator.thermal import LIMITS, ThermalModel
+
+SIMULATION_SETTINGS = "simulation_controls"
 
 
 class Service:
@@ -28,6 +30,15 @@ class Service:
             self.device_id = db.scalar(
                 select(storage.devices.c.id).where(storage.devices.c.mode == mode)
             )
+            if mode == "simulation":
+                saved = db.scalar(
+                    select(storage.settings.c.value).where(
+                        storage.settings.c.key == SIMULATION_SETTINGS,
+                        storage.settings.c.active.is_(True),
+                    )
+                )
+                if saved is not None:
+                    self.model.apply("configure", saved)
             db.execute(
                 storage.experiments.update()
                 .where(
@@ -106,6 +117,20 @@ class Service:
                         payload=payload,
                     )
                 )
+                if action == "configure":
+                    # Persist only configuration. Actuation and PID runtime state are transient.
+                    values = {name: getattr(candidate, name) for name in (*LIMITS, "mode")}
+                    setting = insert(storage.settings).values(
+                        key=SIMULATION_SETTINGS,
+                        value=values,
+                        active=True,
+                    )
+                    db.execute(
+                        setting.on_conflict_do_update(
+                            index_elements=[storage.settings.c.key],
+                            set_={"value": setting.excluded.value, "active": True},
+                        )
+                    )
                 if action == "configure" and {"kp", "ki", "kd"} & payload.keys():
                     db.execute(
                         storage.pid_settings.insert().values(

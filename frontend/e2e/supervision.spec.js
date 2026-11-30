@@ -31,3 +31,22 @@ test("configure and record a thermal simulation", async ({ page }) => {
   expect(csv.ok()).toBe(true);
   expect(await csv.text()).toContain("temperature");
 });
+
+test("small screen remains usable when the event stream is unavailable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route("**/api/stream", (route) => route.abort());
+  await page.goto("/");
+  await expect(page.getByText("Flux indisponible")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Démarrer" })).toBeDisabled();
+  await expect(
+    page.getByRole("heading", { name: "Supervision thermique" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Détecter les ports" }),
+  ).toBeEnabled();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});
