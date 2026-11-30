@@ -1,5 +1,7 @@
 # Suivi de la phase CODE
 
+Consulter le [rapport de validation et ses preuves](validation-phase-02.md).
+
 | Bloc | État |
 | --- | --- |
 | A | GitHub Flow, pre-commit et contrôle obligatoire sur main |
