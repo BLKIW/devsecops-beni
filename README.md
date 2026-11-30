@@ -225,8 +225,8 @@ Les limites de fonctionnement et le protocole matériel devront
 
 ## 13. Installation
 
-Les instructions d'installation seront complétées pendant
-les phases CODE, BUILD et DEPLOY.
+Le guide [Windows et Linux](docs/phase-02-code/environnement.md) décrit l’installation et le démarrage du simulateur.
+L’[API locale](docs/phase-02-code/api.md) fournit la supervision et les expérimentations.
 
 ## 14. Documentation
 
@@ -239,7 +239,7 @@ Projet en cours de développement.
 
 - Phase 0 : étude initiale réalisée, validation matérielle restante.
 - Phase 1 : conception préliminaire réalisée.
-- Phase 2 : initialisation du développement en cours.
+- Phase 2 : supervision en simulation et inventaire USB-série. Validation physique en attente.
 - Phases 3 à 8 : à réaliser.
 
 ## 16. Cadre académique

@@ -1,0 +1,8 @@
+-r requirements.in
+pytest
+pytest-cov
+hypothesis
+mypy
+ruff
+bandit
+pip-audit

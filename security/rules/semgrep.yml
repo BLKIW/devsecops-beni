@@ -1,0 +1,16 @@
+rules:
+  - id: beni-flask-debug
+    message: Désactiver le mode debug du serveur Flask.
+    languages: [python]
+    severity: ERROR
+    pattern: $APP.run(..., debug=True, ...)
+  - id: beni-shell-execution
+    message: Éviter les commandes interprétées par un shell.
+    languages: [python]
+    severity: ERROR
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: beni-react-inner-html
+    message: Afficher les données externes avec l'échappement React.
+    languages: [javascript]
+    severity: ERROR
+    pattern-regex: 'dangerouslySetInnerHTML\s*='

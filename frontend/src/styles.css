@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: system-ui, sans-serif;
+  color: #142731;
+  background: #edf3f3;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 40px 24px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  letter-spacing: -0.05em;
+}
+h2 {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+}
+.eyebrow {
+  color: #275860;
+  font-size: 0.8rem;
+  letter-spacing: 0.11em;
+  font-weight: 750;
+}
+.status {
+  background: #d7ebe7;
+  color: #194b46;
+  padding: 8px 14px;
+  border-radius: 999px;
+  margin: 0;
+}
+section {
+  background: white;
+  border: 1px solid #d5e0e1;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.monitor {
+  background: #12333d;
+  color: white;
+  border-color: #12333d;
+}
+.metrics,
+.grid,
+fieldset {
+  display: grid;
+  gap: 12px;
+}
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.metrics div {
+  border-top: 1px solid #487079;
+  padding-top: 12px;
+}
+dt {
+  color: #c0d8db;
+}
+dd {
+  margin: 4px 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+figure {
+  margin: 15px 0 0;
+}
+svg {
+  width: 100%;
+  max-height: 200px;
+}
+svg line {
+  stroke: #487079;
+}
+svg polyline {
+  stroke: #63e2bd;
+  stroke-width: 3;
+  fill: none;
+}
+figcaption {
+  color: #c0d8db;
+  font-size: 0.85rem;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 7px;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #829da1;
+  background: white;
+  color: #142731;
+}
+button {
+  border: 1px solid #125952;
+  background: #125952;
+  color: white;
+  cursor: pointer;
+}
+button.secondary {
+  background: white;
+  color: #125952;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #b16313;
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.notice {
+  border: 1px solid #a23e24;
+  background: #fff2eb;
+  padding: 10px;
+  border-radius: 7px;
+}
+ul {
+  padding-left: 20px;
+}
+li {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+li button,
+li a {
+  margin-left: 7px;
+}
+a {
+  color: #125952;
+}
