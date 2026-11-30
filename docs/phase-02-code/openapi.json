@@ -1,0 +1,303 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DevSecOps Beni",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000/api"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Vérifier le service et SQLite",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/state": {
+      "get": {
+        "summary": "Lire l’état du périphérique ou du simulateur",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Lire les métriques locales",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "summary": "Inventorier les ports USB-série",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/stream": {
+      "get": {
+        "summary": "Recevoir les événements SSE",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/experiments": {
+      "get": {
+        "summary": "Lister les expérimentations",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      },
+      "post": {
+        "summary": "Démarrer une expérimentation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès"
+          },
+          "400": {
+            "description": "Entrée invalide"
+          },
+          "503": {
+            "description": "Opération indisponible"
+          }
+        }
+      }
+    },
+    "/experiments/{id}/measurements": {
+      "get": {
+        "summary": "Consulter les mesures",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/experiments/{id}/export": {
+      "get": {
+        "summary": "Télécharger un CSV",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/alerts": {
+      "get": {
+        "summary": "Lister les alertes",
+        "responses": {
+          "200": {
+            "description": "Succès"
+          }
+        }
+      }
+    },
+    "/commands/configure": {
+      "post": {
+        "summary": "Configurer le simulateur",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "properties": {
+                  "setpoint": {
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 70
+                  },
+                  "power": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "kp": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50
+                  },
+                  "ki": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
+                  },
+                  "kd": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "mode": {
+                    "enum": [
+                      "manual",
+                      "automatic"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès"
+          },
+          "400": {
+            "description": "Entrée invalide"
+          },
+          "503": {
+            "description": "Opération indisponible"
+          }
+        }
+      }
+    },
+    "/commands/start": {
+      "post": {
+        "summary": "Démarrer la simulation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès"
+          },
+          "400": {
+            "description": "Entrée invalide"
+          },
+          "503": {
+            "description": "Opération indisponible"
+          }
+        }
+      }
+    },
+    "/commands/stop": {
+      "post": {
+        "summary": "Arrêter la simulation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès"
+          },
+          "400": {
+            "description": "Entrée invalide"
+          },
+          "503": {
+            "description": "Opération indisponible"
+          }
+        }
+      }
+    },
+    "/experiments/finish": {
+      "post": {
+        "summary": "Terminer l’expérimentation active",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès"
+          },
+          "400": {
+            "description": "Entrée invalide"
+          },
+          "503": {
+            "description": "Opération indisponible"
+          }
+        }
+      }
+    }
+  }
+}
