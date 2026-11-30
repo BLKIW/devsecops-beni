@@ -12,7 +12,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend import storage
 from simulator.thermal import LIMITS, ThermalModel
 
-
 SIMULATION_SETTINGS = "simulation_controls"
 
 
